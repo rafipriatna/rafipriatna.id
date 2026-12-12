@@ -2,7 +2,7 @@
 date: 2026-09-08
 title: "Uangnya Masih Ada, Tapi Kok Rasanya Makin Sedikit?"
 slug: "uangnya-masih-ada-tapi-kok-rasanya-makin-sedikit"
-description: ""
+description: "Ga naik gaji, dibayar rupiah, tapi rupiah melemah terus? Selamat, uangnya ada tapi daya belinya berkurang."
 draft: false
 ---
 
