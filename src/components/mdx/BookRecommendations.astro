@@ -1,0 +1,149 @@
+
+---
+import "./BookRecommendations.css";
+
+type BookLink = {
+  store?: "tokopedia" | "shopee" | string;
+  url: string;
+  label?: string;
+};
+
+type Book = {
+  title: string;
+  author?: string;
+  category?: string;
+  isbn?: string;
+  cover?: string;
+  description?: string;
+  purchaseUrl?: string;
+  purchaseLabel?: string;
+  links?: BookLink[];
+};
+
+type Props = {
+  eyebrow?: string;
+  books?: Book[];
+};
+
+const { eyebrow = "Koleksi Pilihan", books = [] } = Astro.props as Props;
+
+const storeMeta: Record<string, { label: string; domain: string; className: string }> = {
+  tokopedia: { label: "Tokopedia", domain: "tokopedia.com", className: "book-card__store--tokopedia" },
+  shopee: { label: "Shopee", domain: "shopee.co.id", className: "book-card__store--shopee" },
+};
+
+function normalizeLinks(book: Book): BookLink[] {
+  if (book.links?.length) return book.links;
+  if (book.purchaseUrl) return [{ url: book.purchaseUrl, label: book.purchaseLabel, store: "link" }];
+  return [];
+}
+
+function storeInfo(link: BookLink) {
+  const key = (link.store || "").toLowerCase();
+  const meta = storeMeta[key];
+  return {
+    label: link.label || meta?.label || "Beli buku",
+    domain: meta?.domain || "",
+    className: meta?.className || "book-card__store--default",
+    key,
+  };
+}
+---
+
+<section class="book-recs not-prose" aria-label={eyebrow || "Rekomendasi buku"}>
+  {eyebrow && (
+    <div class="book-recs__header">
+      <span class="book-recs__eyebrow">{eyebrow}</span>
+      <span class="book-recs__count">{books.length} buku</span>
+    </div>
+  )}
+
+  <div class="book-recs__list">
+    {books.map((book, index) => {
+      const cover =
+        book.cover ||
+        (book.isbn
+          ? `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg`
+          : null);
+
+      return (
+        <article class="book-card">
+          <div class="book-card__cover-wrap">
+            {cover ? (
+              <img
+                class="book-card__cover"
+                src={cover}
+                alt={`Sampul buku ${book.title}`}
+                loading="lazy"
+                decoding="async"
+                width="96"
+                height="144"
+              />
+            ) : (
+              <div class="book-card__cover book-card__cover--placeholder" aria-hidden="true">
+                <span>No cover</span>
+              </div>
+            )}
+          </div>
+
+          <div class="book-card__body">
+            <div class="book-card__meta">
+              <span class="book-card__index">{String(index + 1).padStart(2, "0")}</span>
+              {book.category && (
+                <>
+                  <span class="book-card__dot" aria-hidden="true">/</span>
+                  <span class="book-card__category">{book.category}</span>
+                </>
+              )}
+            </div>
+
+            <h3 class="book-card__title">{book.title}</h3>
+
+            {book.author && <p class="book-card__author">oleh {book.author}</p>}
+
+            {book.description && <p class="book-card__desc">{book.description}</p>}
+
+            {normalizeLinks(book).length > 0 && (
+              <div class="book-card__links" aria-label="Link pembelian">
+                {normalizeLinks(book).map((link) => {
+                  const info = storeInfo(link);
+                  return (
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class:list={["book-card__store", info.className]}
+                      aria-label={`Beli ${book.title} di ${info.label}`}
+                    >
+                      {info.domain ? (
+                        <img
+                          class="book-card__store-logo"
+                          src={`https://www.google.com/s2/favicons?domain=${info.domain}&sz=64`}
+                          alt=""
+                          width="16"
+                          height="16"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <span class="book-card__store-logo book-card__store-logo--generic" aria-hidden="true">
+                          <svg viewBox="0 0 16 16" fill="none">
+                            <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      )}
+                      <span class="book-card__store-name">{info.label}</span>
+                      <svg class="book-card__store-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
