@@ -1,158 +1,247 @@
 ---
 import { getImage } from "astro:assets";
 import Base from "@layouts/Base.astro";
-import PostCard from "@components/PostCard.astro";
-import { HOME, SITE, SOCIALS } from "@consts";
-import { coverImage, feedItems, readingTime } from "@/lib/post";
+import DigitalGarden from "@components/DigitalGarden.astro";
+import { HOME, SOCIALS } from "@consts";
+import { coverImage, feedItems, readingTime, topTags } from "@/lib/post";
 import avatarSrc from "@assets/me_transparent.png";
 
 const avatar = await getImage({ src: avatarSrc, width: 96, height: 96, format: "png" });
 
-const all = [
-  ...(await feedItems("blog")),
-  ...(await feedItems("notes")),
-  ...(await feedItems("writeups")),
-].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+const blogItems = await feedItems("blog");
+const noteItems = await feedItems("notes");
+const writeupItems = await feedItems("writeups");
 
-const items = all.slice(0, 5);
-
-const covers = new Map<string, string>();
-await Promise.all(
-  items.map(async (item) => {
-    const cover = coverImage(item.collection, item.id, item.body);
-    if (cover) covers.set(item.id, (await getImage({ src: cover, width: 960 })).src);
-  }),
+const all = [...blogItems, ...noteItems, ...writeupItems].sort(
+  (a, b) => b.date.valueOf() - a.date.valueOf(),
 );
+const [featured, ...rest] = all.slice(0, 5);
 
-const explore = [
-  {
-    href: "/blog",
-    label: "Blog",
-    description: "Panduan, tutorial, dan referensi programming & security.",
-    count: all.filter((i) => i.collection === "blog").length,
-  },
-  {
-    href: "/notes",
-    label: "Notes",
-    description: "Catatan pribadi — refleksi, pengalaman, dan hal di luar teknik.",
-    count: all.filter((i) => i.collection === "notes").length,
-  },
-  {
-    href: "/writeups",
-    label: "Writeups",
-    description: "Bedah kasus security — dari lab sampai dunia nyata.",
-    count: all.filter((i) => i.collection === "writeups").length,
-  },
+const leadCover = coverImage(
+  featured.collection,
+  featured.id,
+  featured.body,
+  featured.featuredImage,
+);
+const leadCoverSrc = leadCover
+  ? (await getImage({ src: leadCover, width: 1200 })).src
+  : null;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const stamp = (date: Date) =>
+  `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
+const formatDateLong = (date: Date) =>
+  new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+
+const collections = [
+  { href: "/blog", label: "Artikel", detail: "Tutorial Linux, server, web, programming, dan dasar security", count: blogItems.length },
+  { href: "/notes", label: "Notes", detail: "Review tahunan, perjalanan, refleksi, dan catatan di luar terminal", count: noteItems.length },
+  { href: "/writeups", label: "Writeups", detail: "CTF, HackTheBox, dan analisis kerentanan aplikasi", count: writeupItems.length },
 ];
 ---
 
 <Base title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <section class="mb-14 border-b border-[var(--border)] pb-12">
-    <p class="m-0 text-[12px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
-      ✳ Personal blog
-    </p>
-    <h1
-      class="m-0 mt-4 font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl"
-    >
-      Rafi Priatna
-    </h1>
-    <p
-      class="m-0 mt-5 max-w-xl font-serif text-xl italic leading-relaxed text-[var(--ink-muted)] sm:text-[22px]"
-    >
-      “{SITE.TAGLINE}” — menulis tentang security, programming, dan hal-hal
-      yang saya pelajari along the way.
-    </p>
-    <div class="mt-8 flex items-center gap-4">
-      <img
-        src={avatar.src}
-        alt="Rafi Priatna"
-        width="48"
-        height="48"
-        class="size-12 rounded-full object-cover ring-2 ring-[var(--accent)] ring-offset-2"
-      />
-      <div class="flex gap-4 text-[14px]">
-        {
-          SOCIALS.map((s) => (
-            <a
-              href={s.HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-[var(--ink-muted)] no-underline transition-colors hover:text-[var(--accent)]"
-            >
-              {s.NAME}
-            </a>
-          ))
-        }
+  <section class="border-b border-line pb-12 sm:pb-16">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
+      <div>
+        <p class="mono-label m-0">~/home</p>
+
+        <h1 class="m-0 mt-6 max-w-3xl font-serif text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.035em] text-ink sm:text-[4.2rem] lg:text-[4.9rem]">
+          Halo, teman.
+          <span class="block text-ink-muted">Selamat datang di Digital Garden Rafi.</span>
+        </h1>
+
+        <p class="m-0 mt-6 max-w-2xl font-serif text-[20px] leading-[1.6] text-ink-2 sm:text-[22px]">
+          A garden of things I'm learning, building, and figuring out.
+        </p>
+
+        <p class="m-0 mt-5 max-w-[62ch] font-sans text-[15px] leading-[1.75] text-ink-muted">
+          Tempat ini adalah kumpulan hal yang saya pelajari sepanjang perjalanan tersebut. Ada technical writeup, eksperimen, tutorial, potongan solusi, juga pemikiran yang mungkin belum sepenuhnya selesai.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href="/blog" class="btn btn--signal">
+            Baca artikel <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="/me"
+            class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted no-underline transition-colors hover:text-signal"
+          >
+            Profil &rarr;
+          </a>
+        </div>
       </div>
+      
+      <aside class="lg:border-l lg:border-line lg:pl-10">
+        <DigitalGarden />
+
+        <!-- Identity -->
+        <div class="flex items-center gap-4">
+          <img
+            src={avatar.src}
+            alt="Rafi Priatna"
+            width="64"
+            height="64"
+            class="size-16 object-cover"
+          />
+
+          <div>
+            <p class="m-0 font-serif text-[1.4rem] font-semibold leading-tight tracking-tight text-ink">
+              Rafi Priatna
+            </p>
+            <p class="m-0 mt-1 font-sans text-[13px] text-ink-muted">
+              Cyber Security Enthusiast
+            </p>
+          </div>
+        </div>
+
+        <!-- Personal notes -->
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="m-0 max-w-sm font-serif text-[15px] leading-[1.85] text-ink-2">
+            I work with application security and spend much of my time
+            understanding how things work under the hood.
+            <span class="text-ink-muted">
+              This is where I keep notes, experiments, and things worth
+              remembering along the way.
+            </span>
+          </p>
+
+        </div>
+
+        <!-- Social links -->
+        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5">
+          {
+            SOCIALS.map((s) => (
+              <a
+                href={s.HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted no-underline transition-colors hover:text-signal"
+              >
+                {s.NAME}
+              </a>
+            ))
+          }
+        </div>
+      </aside>
+
     </div>
   </section>
 
-  <section>
-    <div class="ornament"><span>Tulisan terbaru</span></div>
+  <section class="mt-12 sm:mt-16">
+    <div class="rule-label mono-label mb-8">Tulisan terbaru</div>
 
     {
-      items[0] && (
-        <PostCard
-          href={items[0].href}
-          title={items[0].title}
-          description={items[0].description}
-          date={items[0].date}
-          tags={items[0].tags}
-          source={items[0].source}
-          cover={covers.get(items[0].id)}
-          readTime={readingTime(items[0].body)}
-          featured
-        />
+      featured && (
+        <article class="group border-b border-line pb-10">
+          <a
+            href={featured.href}
+            class:list={[
+              "grid gap-7 no-underline",
+              leadCoverSrc && "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12",
+            ]}
+          >
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                <span class="text-signal">{featured.source}</span>
+                <time datetime={featured.date.toISOString()}>{formatDateLong(featured.date)}</time>
+                {readingTime(featured.body) && <span>· {readingTime(featured.body)}</span>}
+              </div>
+
+              <h2 class="m-0 mt-4 font-serif text-[2.15rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink transition-colors duration-150 group-hover:text-signal sm:text-[2.9rem]">
+                {featured.title}
+              </h2>
+
+              <p class="m-0 mt-4 max-w-[62ch] font-serif text-[18px] leading-[1.7] text-ink-2">
+                {featured.description}
+              </p>
+
+              <span class="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-signal">
+                Baca tulisan
+                <span aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-1">&rarr;</span>
+              </span>
+            </div>
+
+            {leadCoverSrc && (
+              <div class="border border-line bg-surface">
+                <img
+                  src={leadCoverSrc}
+                  alt=""
+                  loading="eager"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            )}
+          </a>
+        </article>
       )
     }
 
-    <div class="mt-4 divide-y divide-[var(--border)]">
+    <div class="divide-y divide-line">
       {
-        items.slice(1).map((item) => (
-          <div class="py-7">
-            <PostCard
-              href={item.href}
-              title={item.title}
-              description={item.description}
-              date={item.date}
-              tags={item.tags}
-              source={item.source}
-              cover={covers.get(item.id)}
-              readTime={readingTime(item.body)}
-            />
-          </div>
+        rest.map((item) => (
+          <a
+            href={item.href}
+            class="group grid gap-2 py-6 no-underline sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-8"
+          >
+            <time
+              datetime={item.date.toISOString()}
+              class="pt-1.5 font-mono text-[11px] tabular-nums tracking-[0.04em] text-ink-muted"
+            >
+              {stamp(item.date)}
+            </time>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
+                <span class="text-signal">{item.source}</span>
+                {item.tags?.[0] && <span>/ #{item.tags[0]}</span>}
+                <span>· {readingTime(item.body)}</span>
+              </div>
+              <h3 class="m-0 mt-2 font-serif text-[1.35rem] font-semibold leading-[1.22] tracking-[-0.02em] text-ink transition-colors duration-150 group-hover:text-signal sm:text-[1.5rem]">
+                {item.title}
+              </h3>
+              <p class="m-0 mt-2 max-w-[68ch] font-sans text-[14px] leading-[1.65] text-ink-muted line-clamp-2">
+                {item.description}
+              </p>
+            </div>
+          </a>
         ))
       }
     </div>
 
     <a
       href="/blog"
-      class="mt-6 inline-block font-medium text-[var(--accent)] no-underline hover:underline"
+      class="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted no-underline transition-colors hover:text-signal"
     >
-      Lihat semua tulisan &rarr;
+      Semua arsip <span aria-hidden="true">&rarr;</span>
     </a>
   </section>
 
-  <section class="mt-16">
-    <div class="ornament"><span>Jelajahi</span></div>
-    <div class="grid gap-4 sm:grid-cols-3">
+  <section class="mt-16 border-t border-line pt-12 sm:mt-20">
+    <div class="rule-label mono-label mb-6">Lainnya</div>
+
+    <div class="divide-y divide-line border-y border-line">
       {
-        explore.map((item) => (
+        collections.map((entry, index) => (
           <a
-            href={item.href}
-            class="reveal group rounded-xl border border-[var(--border)] bg-[var(--bg-soft)] p-6 no-underline transition-colors hover:border-[var(--accent)]"
+            href={entry.href}
+            class="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 py-5 no-underline"
           >
-            <div class="flex items-baseline justify-between">
-              <h3 class="m-0 font-display text-lg font-semibold text-[var(--ink)] group-hover:text-[var(--accent-hover)]">
-                {item.label}
-              </h3>
-              <span class="font-sans text-[12px] font-medium text-[var(--ink-faint)]">
-                {item.count} tulisan
+            <span class="font-mono text-[11px] tabular-nums text-signal">{pad(index + 1)}</span>
+            <div class="min-w-0">
+              <span class="block font-serif text-[1.3rem] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-signal">
+                {entry.label}
+              </span>
+              <span class="mt-0.5 block font-sans text-[13px] text-ink-muted">
+                {entry.detail}
               </span>
             </div>
-            <p class="m-0 mt-1.5 text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
-              {item.description}
-            </p>
+            <span class="font-mono text-[11px] tabular-nums text-ink-muted">
+              {pad(entry.count)} tulisan <span class="ml-2 text-signal" aria-hidden="true">&rarr;</span>
+            </span>
           </a>
         ))
       }

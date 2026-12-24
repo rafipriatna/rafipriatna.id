@@ -20,8 +20,31 @@ const { title, description } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
+<script is:inline>
+  (() => {
+    const applyTheme = () => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("theme");
+      } catch {}
+      const theme =
+        saved === "dark" || saved === "light"
+          ? saved
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      document.documentElement.dataset.theme = theme;
+    };
+    applyTheme();
+    document.addEventListener("astro:after-swap", applyTheme);
+  })();
+</script>
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)" />
+
 <link rel="icon" type="image/png" href={icon.src} />
 <link rel="apple-touch-icon" href={icon.src} />
 <meta name="generator" content={Astro.generator} />

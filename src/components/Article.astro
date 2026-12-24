@@ -2,9 +2,11 @@
 import { getImage } from "astro:assets";
 import avatarSrc from "@assets/me_transparent.png";
 
-const avatar = await getImage({ src: avatarSrc, width: 80, height: 80, format: "png" });
+const avatar = await getImage({ src: avatarSrc, width: 96, height: 96, format: "png" });
 
 type Link = { title: string; href: string } | null;
+
+type Heading = { depth: number; slug: string; text: string };
 
 type Props = {
   title: string;
@@ -16,6 +18,9 @@ type Props = {
   backLabel: string;
   prev?: Link;
   next?: Link;
+  demoURL?: string;
+  repoURL?: string;
+  headings?: Heading[];
 };
 
 const {
@@ -28,89 +33,235 @@ const {
   backLabel,
   prev = null,
   next = null,
+  demoURL,
+  repoURL,
+  headings = [],
 } = Astro.props;
 
+const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const stamp = `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
 const formatted = new Intl.DateTimeFormat("id-ID", {
   day: "numeric",
   month: "long",
   year: "numeric",
 }).format(date);
+const linkTags = backLabel === "Blog";
 ---
 
 <div id="reading-progress"></div>
 
-<a
-  href={backHref}
-  class="text-[13px] text-[var(--ink-faint)] no-underline transition-colors hover:text-[var(--accent)]"
->
-  &larr; {backLabel}
-</a>
+<div class="mx-auto max-w-[1120px] xl:grid xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-12">
+  <aside class="hidden border-r border-line pr-6 xl:block">
+    <div class="sticky top-24 space-y-6 font-mono text-[11px] uppercase tracking-[0.08em]">
+      <a
+        href={backHref}
+        class="inline-flex items-center gap-2 text-ink-muted no-underline transition-colors hover:text-signal"
+      >
+        <span aria-hidden="true">&larr;</span> /{backLabel.toLowerCase()}
+      </a>
 
-<header class="mb-10 mt-5">
-  <h1
-    class="m-0 font-display text-[34px] font-bold leading-[1.15] tracking-tight sm:text-[44px]"
-  >
-    {title}
-  </h1>
-  <p class="mb-0 mt-4 font-serif text-xl italic leading-relaxed text-[var(--ink-muted)]">
-    {description}
-  </p>
-
-  <div class="mt-7 flex items-center gap-3 border-y border-[var(--border)] py-4">
-    <img src={avatar.src} alt="Rafi Priatna" class="size-10 rounded-full object-cover" />
-    <div class="text-[13.5px] leading-snug">
-      <div class="font-semibold text-[var(--ink)]">Rafi Priatna</div>
-      <div class="text-[var(--ink-faint)]">
-        {formatted}{readTime && ` · ${readTime}`}
+      <div class="space-y-2 border-t border-line pt-5 text-ink-muted">
+        <p class="m-0 tabular-nums">{stamp}</p>
+        {readTime && <p class="m-0">{readTime}</p>}
       </div>
+
+      {
+        toc.length > 0 && (
+          <nav class="border-t border-line pt-5" aria-label="Daftar isi">
+            <p class="mono-label m-0 mb-3">Daftar isi</p>
+            <ul class="max-h-[calc(100vh-18rem)] space-y-2 overflow-y-auto pr-1 font-sans text-[12px] normal-case tracking-normal">
+              {toc.map((h) => (
+                <li class:list={[h.depth >= 3 && "pl-3"]}>
+                  <a
+                    href={`#${h.slug}`}
+                    data-toc-link={h.slug}
+                    class="toc-link block leading-snug text-ink-muted no-underline transition-colors hover:text-signal"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+
+      {
+        tags && tags.length > 0 && (
+          <div class="border-t border-line pt-5">
+            <p class="mono-label m-0 mb-2">Topik</p>
+            <div class="flex flex-col gap-1.5 normal-case tracking-normal">
+              {tags.map((tag) =>
+                linkTags ? (
+                  <a
+                    href={`/blog/${encodeURIComponent(tag)}`}
+                    class="text-ink-muted no-underline transition-colors hover:text-signal"
+                  >
+                    #{tag}
+                  </a>
+                ) : (
+                  <span class="text-ink-muted">#{tag}</span>
+                ),
+              )}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </aside>
+
+  <div class="min-w-0 max-w-[740px]">
+    <a
+      href={backHref}
+      class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted no-underline transition-colors hover:text-signal xl:hidden"
+    >
+      <span aria-hidden="true">&larr;</span> /{backLabel.toLowerCase()}
+    </a>
+
+    <header class="mb-10 mt-7 xl:mt-0">
+      <p class="mono-label m-0">~/{backLabel.toLowerCase()} // {stamp}</p>
+
+      <h1 class="m-0 mt-5 font-serif text-[2.35rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[3.25rem]">
+        {title}
+      </h1>
+
+      <p class="m-0 mt-5 max-w-[62ch] font-serif text-[19px] leading-[1.65] text-ink-2 sm:text-[21px]">
+        {description}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
+        <div class="flex items-center gap-3">
+          <img
+            src={avatar.src}
+            alt="Rafi Priatna"
+            width="40"
+            height="40"
+            class="size-10 border border-line bg-surface object-cover"
+          />
+          <div class="font-sans leading-snug">
+            <p class="m-0 text-[13px] font-medium text-ink">Rafi Priatna</p>
+            <p class="m-0 text-[12px] text-ink-muted"> Cyber Security Enthusiast</p>
+          </div>
+        </div>
+        <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+          <time datetime={date.toISOString()}>{formatted}</time>
+          {readTime && <span> · {readTime}</span>}
+        </div>
+      </div>
+
+      {
+        (demoURL || repoURL) && (
+          <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.1em]">
+            {demoURL && (
+              <a href={demoURL} target="_blank" rel="noopener noreferrer" class="text-signal no-underline hover:underline">
+                Demo &rarr;
+              </a>
+            )}
+            {repoURL && (
+              <a href={repoURL} target="_blank" rel="noopener noreferrer" class="text-signal no-underline hover:underline">
+                Repo &rarr;
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <article>
+      <slot />
+    </article>
+
+    {
+      tags && tags.length > 0 && (
+        <div class="mt-14 border-t border-line pt-6">
+          <p class="mono-label m-0 mb-3">Topik</p>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12px]">
+            {tags.map((tag) =>
+              linkTags ? (
+                <a
+                  href={`/blog/${encodeURIComponent(tag)}`}
+                  class="text-ink-muted no-underline transition-colors hover:text-signal"
+                >
+                  #{tag}
+                </a>
+              ) : (
+                <span class="text-ink-muted">#{tag}</span>
+              ),
+            )}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      (prev || next) && (
+        <nav class="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-2" aria-label="Navigasi artikel">
+          {prev ? (
+            <a href={prev.href} class="group block no-underline">
+              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">&larr; Sebelumnya</span>
+              <span class="mt-2 block font-serif text-[1.1rem] font-semibold leading-snug text-ink transition-colors group-hover:text-signal">
+                {prev.title}
+              </span>
+            </a>
+          ) : (
+            <span class="hidden sm:block" />
+          )}
+          {next && (
+            <a href={next.href} class="group block no-underline sm:text-right">
+              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">Berikutnya &rarr;</span>
+              <span class="mt-2 block font-serif text-[1.1rem] font-semibold leading-snug text-ink transition-colors group-hover:text-signal">
+                {next.title}
+              </span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
+      <div class="flex items-center gap-4">
+        <img
+          src={avatar.src}
+          alt="Rafi Priatna"
+          width="52"
+          height="52"
+          class="size-[52px] border border-line bg-surface object-cover"
+        />
+        <div class="font-sans">
+          <p class="m-0 text-[14px] font-medium text-ink">Rafi Priatna</p>
+          <p class="m-0 mt-0.5 text-[13px] text-ink-muted">
+            Application Security Engineer. Menulis tentang cara kerja sistem, celahnya, dan
+            pelajaran dari lapangan.
+          </p>
+        </div>
+      </div>
+      <a
+        href="/me"
+        class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted no-underline transition-colors hover:text-signal"
+      >
+        Lihat profil &rarr;
+      </a>
     </div>
   </div>
-</header>
+</div>
 
-<article>
-  <slot />
-</article>
+<script>
+  const syncToc = () => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
+    if (!links.length) return;
+    const headings = [...document.querySelectorAll<HTMLElement>("article h2[id], article h3[id]")];
+    let active = headings[0]?.id ?? null;
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top <= 140) active = heading.id;
+    }
+    for (const link of links) {
+      if (link.dataset.tocLink === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
 
-{
-  tags && tags.length > 0 && (
-    <div class="mt-12 flex flex-wrap gap-2">
-      {tags.map((tag) => (
-        <a
-          href={`/blog/${encodeURIComponent(tag)}`}
-          class="rounded-full bg-[var(--accent-soft)] px-3.5 py-1.5 text-[13px] text-[var(--accent)] no-underline transition-colors hover:bg-[var(--accent)] hover:text-white"
-        >
-          {tag}
-        </a>
-      ))}
-    </div>
-  )
-}
-
-{
-  (prev || next) && (
-    <nav class="mt-12 grid gap-6 border-t border-[var(--border)] pt-8 sm:grid-cols-2">
-      {prev ? (
-        <a href={prev.href} class="reveal group no-underline">
-          <span class="text-[12px] uppercase tracking-wider text-[var(--ink-faint)]">
-            &larr; Sebelumnya
-          </span>
-          <span class="mt-1 block font-display text-[17px] font-semibold leading-snug text-[var(--ink)] transition-colors group-hover:text-[var(--accent-hover)]">
-            {prev.title}
-          </span>
-        </a>
-      ) : (
-        <span />
-      )}
-      {next && (
-        <a href={next.href} class="reveal group text-right no-underline sm:col-start-2">
-          <span class="text-[12px] uppercase tracking-wider text-[var(--ink-faint)]">
-            Berikutnya &rarr;
-          </span>
-          <span class="mt-1 block font-display text-[17px] font-semibold leading-snug text-[var(--ink)] transition-colors group-hover:text-[var(--accent-hover)]">
-            {next.title}
-          </span>
-        </a>
-      )}
-    </nav>
-  )
-}
+  addEventListener("scroll", syncToc, { passive: true });
+  document.addEventListener("astro:page-load", syncToc);
+</script>

@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"notes">;
 
 const note = Astro.props;
-const { Content } = await note.render();
+const { Content, headings } = await note.render();
 ---
 
 <Base title={note.data.title} description={note.data.description}>
@@ -25,9 +25,11 @@ const { Content } = await note.render();
     title={note.data.title}
     description={note.data.description}
     date={note.data.date}
+    tags={note.data.tags}
     readTime={readingTime(note.body)}
     backHref="/notes"
     backLabel="Notes"
+    headings={headings}
   >
     <Content />
   </Article>

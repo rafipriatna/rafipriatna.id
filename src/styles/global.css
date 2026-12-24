@@ -1,144 +1,209 @@
-@import "@fontsource-variable/fraunces/wght.css";
-@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/ibm-plex-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource/source-serif-4/400.css";
 @import "@fontsource/source-serif-4/400-italic.css";
 @import "@fontsource/source-serif-4/600.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #ffffff;
-  --bg-soft: #faf9f7;
-  --ink: #1c1917;
-  --ink-soft: #57534e;
-  --ink-muted: #6b6560;
-  --ink-faint: #a39d96;
-  --border: #ece8e3;
-  --accent: #0284c7;
-  --accent-hover: #0369a1;
-  --accent-soft: #f0f9ff;
-  --code-bg: #f7f5f2;
+  --paper: #faf8f4;
+  --surface: #f3f0ea;
+  --surface-2: #ede9e1;
+  --ink: #16181a;
+  --ink-2: #3c3e40;
+  --ink-muted: #636463;
+  --line: #dfdbd2;
+  --line-strong: #c9c4b9;
+  --signal: #1d5bc4;
+  --signal-hover: #16489e;
+  --signal-soft: #e7eef9;
+  --moss: #5f8268;
+  --moss-soft: #a9bfae;
+  --flag-red: #ce2b37;
+  --flag-white: #f7f5f0;
+  --neon: #2fc9b3;
+  --radius: 3px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #131416;
+  --surface: #1b1c1f;
+  --surface-2: #242529;
+  --ink: #f2efe9;
+  --ink-2: #c9c6be;
+  --ink-muted: #8e8d87;
+  --line: #2c2d31;
+  --line-strong: #3e4045;
+  --signal: #7cb0f7;
+  --signal-hover: #9ac4fa;
+  --signal-soft: #1d2a3c;
+  --moss: #7fa88a;
+  --moss-soft: #3a5142;
+  --flag-red: #e04853;
+  --flag-white: #f7f5f0;
+  --neon: #5eead4;
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 2rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
+  font-family: "IBM Plex Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--accent-hover);
+  background: var(--signal-soft);
+  color: var(--signal);
 }
 
-/* ─── Reading progress bar (article pages) ─── */
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
 #reading-progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 2px;
   width: 0;
-  background: var(--accent);
+  background: var(--signal);
   z-index: 60;
+  transition: width 0.08s linear;
 }
 
-/* ─── Reveal on scroll ─── */
-.reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.55s ease,
-    transform 0.55s ease;
+.mono-label {
+  font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
-.reveal.in {
-  opacity: 1;
-  transform: none;
+.rule-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* ─── Nav underline indicator ─── */
-.nav-link {
-  position: relative;
-}
-
-.nav-link::after {
+.rule-label::after {
   content: "";
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: -4px;
-  height: 2px;
-  background: var(--accent);
-  transition: right 0.25s ease;
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
-  right: 0;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.05rem;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-/* ─── Prose: editorial serif reading column ─── */
+.btn--signal {
+  background: var(--signal);
+  border: 1px solid var(--signal);
+  color: #fff;
+}
+
+.btn--signal:hover {
+  background: var(--signal-hover);
+  border-color: var(--signal-hover);
+  color: #fff;
+}
+
+[data-theme="dark"] .btn--signal {
+  color: #131416;
+}
+
+[data-theme="dark"] .btn--signal:hover {
+  color: #131416;
+}
+
+.btn--outline {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.toc-link[aria-current="location"] {
+  color: var(--signal);
+}
+
+.toc-link[aria-current="location"]::before {
+  content: "\2192";
+  margin-right: 0.35rem;
+}
+
 article {
   @apply prose prose-neutral max-w-none;
-  @apply font-serif text-lg leading-[1.85] text-[var(--ink)];
-  @apply prose-headings:font-display prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-[var(--ink)];
-  @apply prose-h1:text-[1.9em] prose-h1:mt-14 prose-h1:mb-4;
-  @apply prose-h2:text-[1.55em] prose-h2:mt-12 prose-h2:mb-3;
-  @apply prose-h3:text-[1.25em] prose-h3:mt-9 prose-h3:mb-2;
+  @apply font-serif text-[18.5px] leading-[1.78] text-[var(--ink-2)];
+  @apply prose-headings:font-serif prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-headings:text-[var(--ink)];
+  @apply prose-h2:mt-14 prose-h2:mb-4 prose-h2:text-[1.45em];
+  @apply prose-h3:mt-10 prose-h3:mb-3 prose-h3:text-[1.18em];
   @apply prose-p:my-6;
-  @apply prose-a:text-[var(--ink)] prose-a:decoration-[var(--accent)] prose-a:decoration-1 prose-a:underline-offset-[3px];
-  @apply prose-a:hover:text-[var(--accent-hover)];
+  @apply prose-a:text-[var(--signal)] prose-a:decoration-[var(--line-strong)] prose-a:underline-offset-[3px] prose-a:hover:decoration-[var(--signal)];
   @apply prose-strong:font-semibold prose-strong:text-[var(--ink)];
-  @apply prose-figcaption:font-sans prose-figcaption:text-sm prose-figcaption:text-[var(--ink-faint)] prose-figcaption:text-center prose-figcaption:mt-3;
-  @apply prose-hr:border-[var(--border)] prose-hr:my-12;
+  @apply prose-figcaption:font-sans prose-figcaption:text-sm prose-figcaption:text-center prose-figcaption:text-[var(--ink-muted)] prose-figcaption:mt-3;
+  @apply prose-hr:border-[var(--line)] prose-hr:my-12;
   @apply prose-ul:my-6 prose-ol:my-6;
-  @apply prose-li:my-2;
-  @apply prose-table:font-sans prose-table:text-base;
-  @apply prose-th:border prose-th:border-[var(--border)] prose-th:px-3 prose-th:py-2;
-  @apply prose-td:border prose-td:border-[var(--border)] prose-td:px-3 prose-td:py-2;
+  @apply prose-li:my-2 prose-li:marker:text-[var(--signal)];
+  @apply prose-table:font-sans prose-table:text-[14px];
+  @apply prose-th:border prose-th:border-[var(--line)] prose-th:bg-[var(--surface)] prose-th:px-3.5 prose-th:py-2.5 prose-th:text-left;
+  @apply prose-td:border prose-td:border-[var(--line)] prose-td:px-3.5 prose-td:py-2.5;
 }
 
-/* drop cap on the first paragraph — the Medium move */
-article > p:first-of-type::first-letter {
-  float: left;
-  font-family: "Fraunces Variable", Georgia, serif;
-  font-size: 3.6em;
-  font-weight: 600;
-  line-height: 0.82;
-  padding-right: 0.12em;
-  padding-top: 0.06em;
-  color: var(--accent);
+article > *:first-child {
+  margin-top: 0;
 }
 
-/* images break out of the reading column toward full-bleed */
+article blockquote {
+  @apply my-10 border-l-2 border-[var(--signal)] py-1 pl-5 pr-2 not-italic;
+}
+
+article blockquote p {
+  @apply font-serif text-[1.12em] italic leading-[1.65] text-[var(--ink)];
+}
+
 article img {
-  @apply my-9 block rounded-lg;
-  max-width: min(920px, calc(100vw - 2.5rem));
+  @apply my-9 block;
+  max-width: min(940px, calc(100vw - 2.5rem));
   width: 100%;
   margin-left: 50%;
   transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 article figure {
-  max-width: min(920px, calc(100vw - 2.5rem));
+  max-width: min(940px, calc(100vw - 2.5rem));
   width: 100%;
   margin-left: 50%;
   transform: translateX(-50%);
@@ -151,39 +216,21 @@ article figure img {
   max-width: 100%;
 }
 
-/* blockquote: big pull-quote with decorative mark */
-article blockquote {
-  @apply relative my-10 border-l-0 py-1 pl-10 pr-2 not-italic;
-}
-
-article blockquote::before {
-  content: "“";
-  position: absolute;
-  left: 0;
-  top: -0.28em;
-  font-family: "Fraunces Variable", Georgia, serif;
-  font-size: 4.2rem;
-  line-height: 1;
-  color: var(--accent);
-}
-
-article blockquote p {
-  @apply font-serif text-[1.3em] italic leading-[1.5] text-[var(--ink)];
-}
-
 article code {
-  @apply font-sans text-[0.78em] font-medium;
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 0.12em 0.4em;
+  @apply font-mono text-[0.8em];
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: 0.12em 0.38em;
 }
 
 article pre {
-  @apply relative my-8 overflow-x-auto rounded-xl;
-  background: var(--code-bg) !important;
-  border: 1px solid var(--border);
-  padding: 1.15rem 1.3rem;
+  @apply relative my-9 overflow-x-auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.35rem;
 }
 
 article pre code {
@@ -191,52 +238,146 @@ article pre code {
   border: none;
   border-radius: 0;
   padding: 0;
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.75;
 }
 
-article .astro-code,
-article .astro-code span {
-  background: transparent !important;
+article pre.astro-code {
+  background-color: var(--surface) !important;
 }
 
-/* copy button injected by Base.astro */
+article pre.astro-code span {
+  background-color: transparent !important;
+}
+
+html[data-theme="dark"] .astro-code,
+html[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
 .copy-btn {
-  @apply absolute right-2.5 top-2.5 rounded-md border px-2.5 py-1 font-sans text-[11px] font-medium transition-colors;
-  background: var(--bg);
-  border-color: var(--border);
-  color: var(--ink-faint);
+  @apply absolute right-3 top-3 font-mono text-[11px] transition-colors;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
 }
 
-.copy-btn:hover {
-  color: var(--ink);
-  border-color: var(--ink-faint);
-}
-
+.copy-btn:hover,
 .copy-btn.copied {
-  color: #15803d;
-  border-color: #86efac;
-  background: #f0fdf4;
+  border-color: var(--signal);
+  color: var(--signal);
 }
 
-/* ─── Section ornament ─── */
-.ornament {
-  @apply mb-3 flex items-center gap-3;
+.topology-band {
+  position: relative;
+  height: 208px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
 }
 
-.ornament::before {
-  content: "✳";
-  color: var(--accent);
-  font-size: 14px;
+.topology-band__canvas,
+.topology-band__fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.ornament::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: var(--border);
+.topology-band__fallback {
+  opacity: 0;
 }
 
-.ornament span {
-  @apply font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-faint)];
+.topology-band--fallback .topology-band__fallback {
+  opacity: 1;
+}
+
+.topology-band__label {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .topology-band {
+    height: 160px;
+  }
+}
+
+.digital-garden {
+  position: relative;
+  height: 176px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.digital-garden--dragging {
+  cursor: grabbing;
+}
+
+.digital-garden__canvas,
+.digital-garden__fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.digital-garden__fallback {
+  opacity: 0;
+}
+
+.digital-garden--fallback .digital-garden__fallback {
+  opacity: 1;
+}
+
+.digital-garden__label {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+}
+
+.digital-garden__hint {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+@media (max-width: 640px) {
+  .digital-garden {
+    height: 152px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

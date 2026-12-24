@@ -1,8 +1,9 @@
+import type { ImageMetadata } from "astro";
+
 export type Site = {
   TITLE: string;
   DESCRIPTION: string;
   TAGLINE: string;
-  USER_EMAIL: string;
   DOMAIN: string;
 };
 
@@ -47,6 +48,7 @@ export type CertificationEntry = {
   fullName: string;
   issuer: string;
   year: string;
+  logo?: ImageMetadata;
   url?: string;
 };
 

@@ -17,6 +17,8 @@ const notes = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    tags: z.array(z.string()).optional(),
+    featuredImage: z.string().optional(),
     draft: z.boolean().optional(),
   }),
 });
@@ -27,6 +29,7 @@ const writeups = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    tags: z.array(z.string()).optional(),
     draft: z.boolean().optional(),
     demoURL: z.string().optional(),
     repoURL: z.string().optional(),

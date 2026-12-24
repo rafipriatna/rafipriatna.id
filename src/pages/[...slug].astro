@@ -4,29 +4,34 @@ import Base from "@layouts/Base.astro";
 import Article from "@components/Article.astro";
 import { readingTime } from "@/lib/post";
 
+type NavLink = { title: string; href: string } | null;
+
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
     .filter((post) => !post.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return posts.map((post) => ({
+  return posts.map((post, i) => ({
     params: { slug: post.slug },
-    props: post,
+    props: {
+      post,
+      prev: posts[i + 1]
+        ? { title: posts[i + 1].data.title, href: `/${posts[i + 1].slug}` }
+        : null,
+      next: posts[i - 1]
+        ? { title: posts[i - 1].data.title, href: `/${posts[i - 1].slug}` }
+        : null,
+    },
   }));
 }
 
-type Props = CollectionEntry<"blog">;
+type Props = {
+  post: CollectionEntry<"blog">;
+  prev: NavLink;
+  next: NavLink;
+};
 
-const posts = (await getCollection("blog"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const post = Astro.props;
-const { Content } = await post.render();
-
-const i = posts.findIndex((p) => p.slug === post.slug);
-// posts sorted newest-first: older = higher index
-const prev = posts[i + 1];
-const next = posts[i - 1];
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await post.render();
 ---
 
 <Base title={post.data.title} description={post.data.description}>
@@ -38,8 +43,9 @@ const next = posts[i - 1];
     readTime={readingTime(post.body)}
     backHref="/blog"
     backLabel="Blog"
-    prev={prev ? { title: prev.data.title, href: `/${prev.slug}` } : null}
-    next={next ? { title: next.data.title, href: `/${next.slug}` } : null}
+    headings={headings}
+    prev={prev}
+    next={next}
   >
     <Content />
   </Article>

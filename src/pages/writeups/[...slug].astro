@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"writeups">;
 
 const writeup = Astro.props;
-const { Content } = await writeup.render();
+const { Content, headings } = await writeup.render();
 ---
 
 <Base title={writeup.data.title} description={writeup.data.description}>
@@ -25,9 +25,13 @@ const { Content } = await writeup.render();
     title={writeup.data.title}
     description={writeup.data.description}
     date={writeup.data.date}
+    tags={writeup.data.tags}
     readTime={readingTime(writeup.body)}
     backHref="/writeups"
     backLabel="Writeups"
+    headings={headings}
+    demoURL={writeup.data.demoURL}
+    repoURL={writeup.data.repoURL}
   >
     <Content />
   </Article>

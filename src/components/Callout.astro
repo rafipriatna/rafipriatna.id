@@ -1,27 +1,76 @@
 ---
 type Props = {
   type?: "info" | "warning" | "tip";
+  title?: string;
 };
 
-const { type = "info" } = Astro.props;
+const { type = "info", title } = Astro.props;
 
-const styles: Record<string, { border: string; bg: string; icon: string }> = {
-  info: { border: "#2563eb", bg: "#eff6ff", icon: "ℹ️" },
-  warning: { border: "#d97706", bg: "#fffbeb", icon: "⚠️" },
-  tip: { border: "#15803d", bg: "#f0fdf4", icon: "💡" },
+const meta: Record<string, { label: string; icon: string }> = {
+  info: { label: "Catatan", icon: "i" },
+  warning: { label: "Perhatian", icon: "!" },
+  tip: { label: "Tip", icon: "+" },
 };
 
-const s = styles[type];
+const m = meta[type];
 ---
 
-<div
-  class="my-6 rounded-r-lg border-l-4 px-4 py-3 font-sans text-base not-italic"
-  style={`border-color: ${s.border}; background: ${s.bg};`}
->
-  <div class="flex items-start gap-2">
-    <span class="mt-0.5 shrink-0 text-sm">{s.icon}</span>
-    <div class="min-w-0 [&_p]:my-1.5 [&_strong]:font-semibold">
-      <slot />
+<aside class:list={["callout", `callout--${type}`]}>
+  <div class="flex items-start gap-3">
+    <span class="callout__icon" aria-hidden="true">{m.icon}</span>
+    <div class="min-w-0">
+      <p class="callout__label">{title ?? m.label}</p>
+      <div class="mt-2 [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-[var(--ink)]">
+        <slot />
+      </div>
     </div>
   </div>
-</div>
+</aside>
+
+<style>
+  .callout {
+    margin: 2rem 0;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--callout-accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1.1rem 1.25rem;
+    font-family: "IBM Plex Sans Variable", system-ui, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    --callout-accent: var(--ink-muted);
+  }
+
+  .callout--warning {
+    --callout-accent: var(--signal);
+  }
+
+  .callout--tip {
+    --callout-accent: var(--ink);
+  }
+
+  .callout__icon {
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+    border: 1px solid var(--callout-accent);
+    border-radius: var(--radius);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--callout-accent);
+  }
+
+  .callout__label {
+    margin: 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--callout-accent);
+  }
+</style>

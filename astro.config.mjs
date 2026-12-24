@@ -16,7 +16,7 @@ export default defineConfig({
         light: 'github-light',
         dark: 'vitesse-dark',
       },
-      defaultColor: 'light',
+      defaultColor: false,
       transformers: [transformerNotationHighlight(), transformerNotationFocus(), transformerNotationDiff()],
       wrap: true
     },

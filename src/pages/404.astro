@@ -1,19 +1,29 @@
 ---
 import Base from "@layouts/Base.astro";
+import TopologyBand from "@components/TopologyBand.astro";
 ---
 
 <Base title="404" description="Halaman tidak ditemukan">
-  <div class="py-24 text-center">
-    <p class="m-0 text-4xl text-[var(--accent)]">✳</p>
-    <h1 class="m-0 mt-4 font-display text-6xl font-bold tracking-tight">404</h1>
-    <p class="mx-auto mt-3 max-w-sm font-serif text-lg italic text-[var(--ink-muted)]">
-      Halaman ini tidak pernah ditulis — atau sudah saya hapus dari jurnal.
+  <TopologyBand variant="broken" label="// koneksi terputus" />
+
+  <div class="mx-auto max-w-2xl py-16 sm:py-20">
+    <p class="mono-label m-0">ERR_404 // /halaman-yang-tidak-ada</p>
+    <h1 class="m-0 mt-6 font-serif text-[3.5rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-[4.75rem]">
+      Halaman ini nyasar.
+    </h1>
+    <p class="m-0 mt-5 max-w-md font-serif text-[19px] leading-[1.7] text-ink-2">
+      Tautannya bisa jadi sudah berubah. Kembali ke beranda atau cari tulisan di arsip.
     </p>
-    <a
-      href="/"
-      class="mt-8 inline-block rounded-full bg-[var(--ink)] px-6 py-2.5 text-sm font-medium text-white no-underline transition-colors hover:bg-[var(--accent)]"
-    >
-      &larr; Kembali ke beranda
-    </a>
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href="/" class="btn btn--signal">
+        <span aria-hidden="true">&larr;</span> Kembali ke beranda
+      </a>
+      <a
+        href="/blog"
+        class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted no-underline transition-colors hover:text-signal"
+      >
+        Buka arsip artikel &rarr;
+      </a>
+    </div>
   </div>
 </Base>

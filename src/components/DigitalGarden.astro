@@ -1,0 +1,88 @@
+---
+type Props = {
+  label?: string;
+};
+
+const { label = "Welcome to My Digital Garden" } = Astro.props;
+---
+
+<div
+  class="digital-garden"
+  data-garden
+  role="img"
+  tabindex="0"
+  aria-label="Diorama taman digital pixel. Geser atau tekan tombol panah untuk memutar, Home untuk mengembalikan."
+>
+  <svg
+    class="digital-garden__fallback"
+    viewBox="0 0 260 176"
+    preserveAspectRatio="xMidYMid meet"
+    fill="none"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+  >
+    <g fill="var(--line)">
+      <path d="M28 132h204v10H28zM40 142h180v8H40z" />
+    </g>
+    <g fill="var(--moss-soft)">
+      <path d="M52 112h156v20H52zM44 116h8v12h-8zM208 116h8v12h-8z" />
+    </g>
+    <g fill="var(--line-strong)">
+      <path d="M48 96h40v16H48zM56 128h8v4h-8zM76 128h8v4h-8zM96 128h8v4h-8zM116 128h8v4h-8z" />
+      <path d="M132 60h3v52h-3z" />
+    </g>
+    <g fill="var(--ink-muted)">
+      <path d="M44 88h48v8H44zM52 80h32v8H52zM60 72h16v8H60z" />
+      <path d="M184 96h6v24h-6z" />
+    </g>
+    <g fill="var(--ink)">
+      <path d="M62 100h8v12h-8zM132 56h3v6h-3z" />
+    </g>
+    <g fill="var(--moss)">
+      <path d="M164 80h48v8h-48zM156 88h64v8h-64zM172 72h32v8h-32z" />
+      <path d="M88 100h5v12h-5zM80 104h20v4H80zM108 100h5v12h-5zM100 104h20v4h-20z" />
+    </g>
+    <g fill="var(--signal)">
+      <path d="M80 92h12v12H80zM76 96h20v4H76zM180 84h6v6h-6zM196 120h18v8h-18z" />
+    </g>
+    <g fill="var(--flag-red)">
+      <path d="M135 50h20v6h-20z" />
+    </g>
+    <g fill="var(--flag-white)">
+      <path d="M135 56h20v6h-20z" />
+    </g>
+  </svg>
+  <p class="digital-garden__label mono-label m-0" aria-hidden="true">{label}</p>
+</div>
+
+<script>
+  const cleanups = new Set<() => void>();
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanups.forEach((destroy) => destroy());
+    cleanups.clear();
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-garden]").forEach((host) => {
+      if (host.dataset.gardenMounted) return;
+      host.dataset.gardenMounted = "true";
+
+      const observer = new IntersectionObserver(
+        async (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          try {
+            const { mountGarden } = await import("@scripts/garden");
+            const destroy = await mountGarden(host);
+            cleanups.add(destroy);
+          } catch {
+            host.classList.add("digital-garden--fallback");
+          }
+        },
+        { rootMargin: "120px" },
+      );
+      observer.observe(host);
+    });
+  });
+</script>

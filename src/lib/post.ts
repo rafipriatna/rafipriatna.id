@@ -1,7 +1,6 @@
 import { getCollection } from "astro:content";
 import type { ImageMetadata } from "astro";
 
-// eager glob of all content images so covers can be resolved from markdown refs
 const images = import.meta.glob("../content/**/*.{png,jpg,jpeg,gif,webp}", {
   eager: true,
 }) as Record<string, { default: ImageMetadata }>;
@@ -18,6 +17,7 @@ export type FeedItem = {
   collection: CollectionName;
   id: string;
   tags?: string[];
+  featuredImage?: string;
 };
 
 export const PAGE_SIZE = 10;
@@ -43,6 +43,7 @@ export async function feedItems(collection: CollectionName): Promise<FeedItem[]>
       collection,
       id: e.id,
       tags: "tags" in e.data ? e.data.tags : undefined,
+      featuredImage: "featuredImage" in e.data ? e.data.featuredImage : undefined,
     }));
 }
 
@@ -51,15 +52,48 @@ export function readingTime(body: string): string {
   return `${minutes} menit baca`;
 }
 
+export function topTags(items: FeedItem[], limit = 6): string[] {
+  const counts = new Map<string, number>();
+  for (const item of items) {
+    for (const tag of item.tags ?? []) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([tag]) => tag);
+}
+
+function resolveImage(
+  collection: string,
+  id: string,
+  ref: string,
+): ImageMetadata | null {
+  const clean = ref.replace(/^\.\//, "");
+  if (clean.startsWith("http")) return null;
+  const dir = id.split("/").slice(0, -1).join("/");
+  const keys = [
+    `../content/${collection}/${dir ? `${dir}/` : ""}${clean}`,
+    `../content/${collection}/${clean}`,
+  ];
+  for (const key of keys) {
+    if (images[key]) return images[key].default;
+  }
+  return null;
+}
+
 export function coverImage(
   collection: string,
   id: string,
   body: string,
+  featuredImage?: string,
 ): ImageMetadata | null {
+  if (featuredImage) {
+    const explicit = resolveImage(collection, id, featuredImage);
+    if (explicit) return explicit;
+  }
   const match = body.match(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/);
-  if (!match || match[1].startsWith("http")) return null;
-  const ref = match[1].replace(/^\.\//, "");
-  const dir = id.split("/").slice(0, -1).join("/");
-  const key = `../content/${collection}/${dir ? `${dir}/` : ""}${ref}`;
-  return images[key]?.default ?? null;
+  if (!match) return null;
+  return resolveImage(collection, id, match[1]);
 }

@@ -1,34 +1,38 @@
 import type { Metadata, Site, Socials, WorkExperience, Education, Skills, Certifications } from "@types";
+import oscpLogo from "@assets/certifications/oscp.png";
+import cpsaLogo from "@assets/certifications/cpsa.png";
+import crtLogo from "@assets/certifications/crt.png";
 
 export const SITE: Site = {
   TITLE: "RafiPriatna.ID",
   DESCRIPTION:
-    "Blog pribadi Rafi Priatna — tulisan tentang security, programming, dan hal-hal yang saya pelajari.",
-  TAGLINE: "Lifelong Learner ✨",
-  USER_EMAIL: "me",
+    "Catatan Rafi Priatna tentang web security, application security, dan programming. Ditulis dari pekerjaan, lab, dan hal yang saya pelajari.",
+  TAGLINE: "Lifelong Learner",
   DOMAIN: "rafipriatna.id",
 };
 
 export const HOME: Metadata = {
-  TITLE: "Home",
-  DESCRIPTION: "Rafi Priatna's Personal Website.",
+  TITLE: "Security & Code Notes",
+  DESCRIPTION:
+    "Catatan Rafi Priatna tentang web security, application security, penetration testing, dan programming.",
 };
 
 export const BLOG: Metadata = {
   TITLE: "Artikel",
-  DESCRIPTION: "Panduan, referensi, tutorial programming dan cyber security.",
+  DESCRIPTION:
+    "Tutorial dan catatan teknis: Linux, server, web, programming, dan dasar security.",
 };
 
 export const WRITEUPS: Metadata = {
   TITLE: "Writeups",
   DESCRIPTION:
-    "Bagaimana cara saya memecahkan solusi Cyber Security, biasanya dari Lab atau kasus nyata.",
+    "Penyelesaian soal CTF, mesin HackTheBox, dan analisis kerentanan dari lab serta kasus nyata.",
 };
 
 export const NOTES: Metadata = {
   TITLE: "Notes",
   DESCRIPTION:
-    "Catatan pribadi saya mengenai tempat, makanan, year in review, makanan, dan sebagainya.",
+    "Review tahunan, perjalanan menuju OSCP, refleksi, dan catatan di luar terminal.",
 };
 
 export const SOCIALS: Socials = [
@@ -52,19 +56,22 @@ export const CERTIFICATIONS: Certifications = [
     fullName: "Offensive Security Certified Professional",
     issuer: "Offensive Security",
     year: "2024",
-    url: "https://www.credly.com/badges/offensive-security-certified-professional-oscp",
+    logo: oscpLogo,
+    url: "https://www.offsec.com/courses/pen-200/",
   },
   {
     name: "CPSA",
     fullName: "CREST Practitioner Security Analyst",
     issuer: "CREST",
     year: "2024-2029",
+    logo: cpsaLogo,
   },
   {
     name: "CRT",
     fullName: "CREST Registered Tester",
     issuer: "CREST",
     year: "2024-2029",
+    logo: crtLogo,
   },
 ];
 
@@ -73,33 +80,33 @@ export const WORK_EXPERIENCE: WorkExperience = [
     role: "Application Security Engineer",
     company: "Private",
     period: "2026–Present",
-    description: "Bertanggung jawab untuk memastikan keamanan aplikasi dan infrastruktur perusahaan melalui penerapan best practices, code review, dan security assessment. ",
-    highlights: [
-      
-    ],
+    description:
+      "Mengamankan aplikasi dan infrastruktur perusahaan lewat code review, security assessment, dan praktik aman dalam pengembangan.",
+    highlights: [],
   },
   {
     role: "Cyber Security Consultant I",
     company: "PT. Spentera",
     period: "2024-2026",
-    description: "Fokus pada penetration testing, security assessment, dan konsultasi keamanan untuk klien enterprise.",
+    description:
+      "Menangani penetration testing dan konsultasi keamanan untuk klien enterprise.",
     highlights: [
-      "Melakukan penetration testing aplikasi web, mobile, API, dan infrastruktur.",
-      "Membantu tim internal dan klien dalam remediation temuan keamanan.",
-      "Berpartisipasi dalam proyek red team dan security review.",
+      "Penetration testing web, mobile, API, dan infrastruktur.",
+      "Menulis temuan dan mendampingi perbaikan bersama tim klien.",
+      "Terlibat dalam proyek red team dan security review.",
       "Mendapat sertifikasi CPSA & CRT selama periode ini.",
-      "Mengembangkan skill penetration testing, security assessment, dan konsultasi keamanan.",
     ],
   },
   {
     role: "Junior Penetration Tester",
     company: "PT. Spentera",
     period: "2022–2024",
-    description: "Memulai karier di bidang offensive security dengan fokus web, infrastruktur & mobile.",
+    description:
+      "Memulai karier offensive security dengan fokus pada web, API, infrastruktur, dan mobile.",
     highlights: [
-      "Web application, API, infrastruktur & mobile penetration testing.",
-      "Dokumentasi temuan dan rekomendasi remediasi.",
-      "Mendapat sertifikasi OSCP selama periode ini.",
+      "Uji penetrasi web application, API, infrastruktur, dan mobile.",
+      "Dokumentasi temuan beserta rekomendasi remediasi.",
+      "Lulus OSCP pada Januari 2024.",
     ],
   },
 ];
@@ -109,7 +116,8 @@ export const EDUCATION: Education = [
     degree: "S1 Sistem Informasi",
     institution: "Universitas Gunadarma",
     period: "2018-2022",
-    description: "Fokus pada pengembangan perangkat lunak dan keamanan informasi. Mengikuti berbagai kegiatan dan organisasi di bidang IT dan keamanan.",
+    description:
+      "Fokus pada pengembangan perangkat lunak dan keamanan informasi. Aktif di organisasi IT dan keamanan kampus.",
   },
 ];
 

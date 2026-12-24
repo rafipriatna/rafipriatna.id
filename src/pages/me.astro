@@ -4,135 +4,150 @@ import { CERTIFICATIONS, EDUCATION, SITE, SKILLS, SOCIALS, WORK_EXPERIENCE } fro
 import { getImage } from "astro:assets";
 import avatarSrc from "@assets/me_transparent.png";
 
-const avatar = await getImage({ src: avatarSrc, width: 112, height: 112, format: "png" });
+const avatar = await getImage({ src: avatarSrc, width: 160, height: 160, format: "png" });
 ---
 
-<Base title="About Me" description="Tentang Rafi Priatna — Application Security Engineer">
-  <header class="mb-10 flex items-center gap-5">
-    <img
-      src={avatar.src}
-      alt="Rafi Priatna"
-      width="112"
-      height="112"
-      class="size-20 rounded-full object-cover sm:size-28"
-    />
-    <div>
-      <h1 class="m-0 font-display text-4xl font-bold tracking-tight">Rafi Priatna</h1>
-      <p class="m-0 mt-1 text-[var(--ink-muted)]">{SITE.TAGLINE}</p>
-      <div class="mt-2 flex flex-wrap gap-3 text-sm">
-        {
-          SOCIALS.map((s) => (
-            <a
-              href={s.HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[var(--accent)] no-underline hover:underline"
-            >
-              {s.NAME}
-            </a>
-          ))
-        }
+<Base title="Profil" description="Profil Rafi Priatna — Application Security Engineer, OSCP, CPSA, CRT">
+  <header class="border-b border-line pb-12">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
+      <div>
+        <p class="mono-label m-0">~/me // profil</p>
+        <h1 class="m-0 mt-5 font-serif text-[3rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink sm:text-[4rem]">
+          Rafi Priatna
+        </h1>
+        <p class="m-0 mt-5 max-w-2xl font-serif text-[20px] leading-[1.65] text-ink-2 sm:text-[22px]">
+          Application Security Engineer. Saya suka memahami cara kerja sistem, mencari celahnya,
+          lalu menuliskan pelajarannya dengan jelas.
+        </p>
+        <p class="m-0 mt-4 max-w-2xl font-sans text-[15px] leading-[1.75] text-ink-muted">
+          {SITE.TAGLINE}. Saya memulai dari penetration testing di PT. Spentera, sekarang bekerja
+          di sisi pertahanan aplikasi.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.1em]">
+          {
+            SOCIALS.map((s) => (
+              <a
+                href={s.HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-ink-muted no-underline transition-colors hover:text-signal"
+              >
+                {s.NAME} &rarr;
+              </a>
+            ))
+          }
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="space-y-12">
-    <section>
-      <h2 class="ornament mb-5"><span>
-        Pengalaman</span></h2>
-      <div class="space-y-8">
+  <div class="divide-y divide-line">
+    <section class="py-10">
+      <h2 class="mono-label m-0 mb-7">01 // Pengalaman</h2>
+      <div class="space-y-9">
         {
           WORK_EXPERIENCE.map((job) => (
-            <div>
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="m-0 font-display text-lg font-semibold tracking-tight">
-                  {job.role} · <span class="font-medium">{job.company}</span>
+            <div class="grid gap-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
+              <p class="m-0 pt-1 font-mono text-[11px] tabular-nums text-ink-muted">{job.period}</p>
+              <div>
+                <h3 class="m-0 font-serif text-[1.35rem] font-semibold tracking-[-0.02em] text-ink">
+                  {job.role} <span class="font-normal text-ink-muted">· {job.company}</span>
                 </h3>
-                <span class="text-[13px] text-[var(--ink-faint)]">{job.period}</span>
+                {job.description && (
+                  <p class="mb-0 mt-2 max-w-[68ch] font-sans text-[14.5px] leading-[1.7] text-ink-2">
+                    {job.description}
+                  </p>
+                )}
+                {job.highlights && job.highlights.length > 0 && (
+                  <ul class="mb-0 mt-3 space-y-1.5 font-sans text-[14px] leading-[1.65] text-ink-muted">
+                    {job.highlights.map((h) => (
+                      <li><span class="mr-2 text-signal" aria-hidden="true">—</span>{h}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              {job.description && (
-                <p class="mb-0 mt-1.5 text-[15px] text-[var(--ink-muted)]">{job.description}</p>
-              )}
-              {job.highlights && job.highlights.length > 0 && (
-                <ul class="mb-0 mt-2 list-disc space-y-1 pl-5 text-[15px] text-[var(--ink-muted)]">
-                  {job.highlights.map((h) => (
-                    <li>{h}</li>
-                  ))}
-                </ul>
-              )}
             </div>
           ))
         }
       </div>
     </section>
 
-    <section>
-      <h2 class="ornament mb-5"><span>
-        Sertifikasi</span></h2>
-      <div class="divide-y divide-[var(--border)]">
+    <section class="py-10">
+      <h2 class="mono-label m-0 mb-7">02 // Sertifikasi</h2>
+      <div class="divide-y divide-line border-t border-line">
         {
           CERTIFICATIONS.map((cert) => (
-            <div class="flex flex-wrap items-baseline justify-between gap-2 py-3">
-              <div>
-                <span class="font-semibold">
-                  {cert.url ? (
-                    <a
-                      href={cert.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-[var(--ink)] no-underline hover:text-[var(--accent-hover)]"
-                    >
-                      {cert.name}
-                    </a>
-                  ) : (
-                    cert.name
-                  )}
-                </span>
-                <span class="ml-2 text-[14px] text-[var(--ink-muted)]">{cert.fullName}</span>
-                <span class="ml-2 text-[13px] text-[var(--ink-faint)]">— {cert.issuer}</span>
+            <div class="grid gap-3 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
+              <span class="pt-3 font-mono text-[11px] tabular-nums text-ink-muted">{cert.year}</span>
+              <div class="flex items-start gap-4">
+                {cert.logo && (
+                  <img
+                    src={cert.logo.src}
+                    alt={`Badge ${cert.name}`}
+                    width="52"
+                    height="52"
+                    loading="lazy"
+                    class="size-[52px] shrink-0 border border-line bg-surface object-contain p-1"
+                  />
+                )}
+                <div class="min-w-0 font-sans text-[14.5px] leading-[1.6]">
+                  <div class="font-medium text-ink">
+                    {cert.url ? (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-ink no-underline transition-colors hover:text-signal"
+                      >
+                        {cert.name}
+                      </a>
+                    ) : (
+                      cert.name
+                    )}
+                  </div>
+                  <div class="text-ink-2">{cert.fullName}</div>
+                  <div class="text-[13px] text-ink-muted">{cert.issuer}</div>
+                </div>
               </div>
-              <span class="text-[13px] text-[var(--ink-faint)]">{cert.year}</span>
             </div>
           ))
         }
       </div>
     </section>
 
-    <section>
-      <h2 class="ornament mb-5"><span>
-        Skill</span></h2>
+    <section class="py-10">
+      <h2 class="mono-label m-0 mb-7">03 // Skill</h2>
       <div class="space-y-4">
         {
           SKILLS.map((group) => (
-            <div>
-              <h3 class="m-0 mb-2 text-[15px] font-semibold">{group.title}</h3>
-              <div class="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span class="rounded-full bg-[var(--bg-soft)] border border-[var(--border)] px-3 py-1 text-[13px] text-[var(--ink-muted)]">
-                    {item}
-                  </span>
-                ))}
-              </div>
+            <div class="grid gap-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
+              <h3 class="m-0 pt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                {group.title}
+              </h3>
+              <p class="m-0 font-sans text-[14.5px] leading-[1.9] text-ink-2">
+                {group.items.join(" · ")}
+              </p>
             </div>
           ))
         }
       </div>
     </section>
 
-    <section>
-      <h2 class="ornament mb-5"><span>
-        Pendidikan</span></h2>
+    <section class="py-10">
+      <h2 class="mono-label m-0 mb-7">04 // Pendidikan</h2>
       {
         EDUCATION.map((edu) => (
-          <div>
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="m-0 font-display text-lg font-semibold tracking-tight">{edu.degree}</h3>
-              <span class="text-[13px] text-[var(--ink-faint)]">{edu.period}</span>
+          <div class="grid gap-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
+            <span class="pt-1 font-mono text-[11px] tabular-nums text-ink-muted">{edu.period}</span>
+            <div>
+              <h3 class="m-0 font-serif text-[1.3rem] font-semibold tracking-[-0.02em] text-ink">
+                {edu.degree}
+              </h3>
+              <p class="mb-0 mt-1.5 max-w-[68ch] font-sans text-[14.5px] leading-[1.7] text-ink-2">
+                {edu.institution}{edu.description && ` — ${edu.description}`}
+              </p>
             </div>
-            <p class="mb-0 mt-1 text-[15px] text-[var(--ink-muted)]">
-              {edu.institution}
-              {edu.description && ` — ${edu.description}`}
-            </p>
           </div>
         ))
       }

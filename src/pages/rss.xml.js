@@ -19,6 +19,7 @@ export async function GET(context) {
     site: context.site,
     items: items.map((item) => ({
       title: item.data.title,
+      author: "Rafi Priatna",
       description: item.data.description,
       pubDate: item.data.date,
       // blog posts live at the root (legacy URLs), others under their collection
