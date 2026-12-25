@@ -1,0 +1,283 @@
+---
+date: 2026-12-24
+title: "Pengantar Keamanan Siber"
+slug: "pengantar-keamanan-siber"
+description: "Seiring dengan semakin digitalnya hidup kita, membuat data yang dihasilkan sangat berharga. Jadi, sudah waktunya kita semua memahami Keamanan Siber."
+draft: false
+---
+
+import Callout from "@/components/Callout.astro";
+import TigaPilarKeamananSiber from "./3_pilar_keamanan_siber.png";
+
+---
+
+![Siber Sekuriti](SiberSekuriti.jpg)
+
+Keamanan siber merupakan upaya melindungi sistem digital, jaringan, perangkat keras, dan basis data dari akses tanpa izin, kerusakan, atau serangan siber yang merugikan/berbahaya. Tujuan utamanya adalah menjaga Kerahasiaan (_Confidential_), Integritas (_Integrity_), dan Ketersediaan (_Availability_) (CIA Triad) di seluruh aspek Teknologi, Proses, dan SDM dalam suatu organisasi.
+
+## Apa itu Keamanan Siber?
+Secara praktiknya, keamanan siber bertujuan untuk melindungi sistem digital dari para penjahat yang ingin mencuri, mengubah, atau menghapus sebuah informasi. Secara formal, keamanan siber merupakan kumpulan Teknologi, Proses, dan Praktik yang dirancang untuk melindungi jaringan, komputer, program dan data dari serangan, kerusakan, atau akses tanpa izin.
+
+<Callout type="warning" title="Analogi Sederhana">
+Bayangkan kamu menyimpan uang di dalam sebuah brankas yang sangat kuat. Brankas tersebut dilengkapi dengan kunci dan PIN untuk memastikan hanya orang yang berwenang yang bisa mengaksesnya. Dalam konteks ini, kamu sedang menerapkan keamanan fisik (*Physical Security*).
+
+Cybersecurity sebenarnya memiliki prinsip yang serupa, hanya saja perlindungannya diterapkan pada sistem, aplikasi, jaringan, dan aset digital.
+
+Namun, apakah kamu akan mengandalkan satu lapisan perlindungan saja untuk mengamankan brankas tersebut? Tentu tidak. Kamu mungkin menambahkan PIN, alarm, kamera pengawas, atau bahkan penjaga keamanan.
+
+Pendekatan ini dikenal sebagai **Defense in Depth (Pertahanan Berlapis)**, yaitu strategi keamanan yang mengandalkan beberapa lapisan perlindungan. Tujuannya sederhana: jika satu lapisan berhasil ditembus, lapisan lainnya masih dapat membantu mencegah atau meminimalkan dampaknya.
+</Callout>
+
+Dunia digital/dunia maya sendiri merupakan ranah global tanpa batas yang terdiri dari Infrastruktur Teknologi Informasi (Server, Jaringan, dll) yang saling bergantung. Ranah ini sangat _asimetris_. Seorang peretas dengan satu laptop karyawan bisa saja menimbulkan kerugian senilai triliunan rupiah bagi sebuah perusahaan raksasa.
+
+<Callout>
+**Asimetris** adalah kondisi ketika dua pihak memiliki ketidakseimbangan dalam kemampuan, sumber daya, posisi, atau beban yang harus mereka hadapi.
+</Callout>
+
+## Apa saja yang termasuk Keamanan Siber?
+Untuk memahami dasar-dasar keamanan siber, kita harus mengetahui apa saja yang termasuk di dalamnya. Keamanan siber bukanlah sekedar satu program, melainkan istilah umum yang mencakup beberapa bidang yang saling terkait.
+
+- **Network Security:** Melindungi _traffic_ yang masuk dan keluar dari jaringan perusahaan dengan menggunakan _firewall_, _router_, dan _Virtual Private Network (VPN)_.
+- **Application Security:** Mencari dan memperbaiki celah keamanan dalam kode _software_, (seperti SQLi, XSS, CSRF, SSRF) dalam proses pengembangan aplikasi (Secure SDLC).
+- **Data Security:** Melindungi data sensitif dengan menggunakan kriptografi dan kontrol akses ke _database_.
+- **Endpoint Security:** Memperkuat perangkat pengguna karyawan (laptop, hp, server, dll) agar tahan terhadap serangan jarak jauh menggunakan antivirus dan EDR Agent. (EDR: _Endpoint Detection and Response_)
+- **Identity & Access Management (IAM):** Memastikan hanya pengguna yang berwenang yang dapat mengakses sistem tertentu, yang biasanya diterapkan melalui Otentikasi Multi-Faktor (MFA) dan kebijakan Hak Akses Minimal.
+- **Cloud Security:** Melindungi infrastruktur, basis data, dan API yang dihosting di lingkungan _cloud_ publik (seperti AWS, Azure, dan GCP) berdasarkan model tanggung jawab bersama.
+
+## Kenapa Keamanan Siber penting?
+Kita tidak bisa menghentikan serangan otomatis, katakanlah _Password Attack_. Seorang penyerang bisa melakukan otomatisasi menebak password dari sebuah atau banyak akun secara bebarengan. Apalagi di akhir 2026 seperti sekarang, banyak sekali serangan otomatis dibantu oleh AI. Setidaknya ada 3 area yang berisiko:
+
+- **Digital Dependency:** Kita bergantung dengan internet untuk perbankan dan kesehatan. Satu kali aja bocor, bisa saja menyebarkan banyak informasi berharga dari kehidupan orang-orang (data medis, rekening, transaksi, dll).
+- **National Security:** Pada Juni 2024, Pusat Data nasional Sementara (PDNS) sempat terkena serangan siber berupa _ransomware_ LockBit. Dampaknya besar banget, mulai dari _Autogate_ di Bandara, sampai ke layanan vital seperti Keimigrasian, Pendidikan, Perizidan, dan Layanan Daerah ikut lumpuh.
+- **Dat protection:** Organisasi harus melindungi Data Eksklusif (_source code_, _secrets_), dan termasuk data pelanggan (seperti PII dan kartu kredit). Keduanya bisa menimbulkan tanggung jawab finansial dan hukum yang sangat besar jika bocor.
+
+Salah satu prinsip paling mendasar yang diajarkan di bidang keamanan siber adalah: **Keamanan yang sempurna itu tidak mungkin tercapai**. Benar, karena _software_ itu ditulis oleh manusia (yang bisa melakukan kesalahan) dan kerentanan baru (_zero day_) ditemukan setiap hari, maka tidak ada sistem yang aman. Nah, tapi kita bisa menerapkan manajemen risiko, yaitu meminimalkan kemungkinan terjadinya bencana/serangan dan memastikan pemulihannya yang cepat.
+
+## Tiga Pilar Keamanan Siber
+Strategi keamanan siber yang baik tidak bergantung ke satu _software_. Melainkan keseimbangan antar tiga pilar yang akan kita bahas. Jika ada celah di salah satu pilar, maka seluruh postur keamanan siber bisa goyah.
+
+<figure className="my-6">
+  <img 
+    src={TigaPilarKeamananSiber.src}
+    alt="Tiga Pilar Keamanan Siber" 
+    className="rounded-lg w-full" 
+  />
+  <figcaption className="mt-2 text-center text-sm text-gray-500">
+    Tiga Pilar Keamanan Siber. Generated by ChatGPT.
+  </figcaption>
+</figure>
+
+- **Teknologi:** Perangkat Digital. Meliputi _Firewall, Antivirus_, Enkripsi, SIEM, dan Sistem Otentikasi. Teknologi tanpa Manusia tidak akan berhasil. Tidak pernah ada alat yang bisa beroperasi dengan baik dan benar tanpa dukungan atau validasi dari Manusia yang terlatih.
+- **Proses:** Buku Pedoman. Meliputi kebijakan keamanan, penilaian risiko, rencana tanggap insiden, dan kerangka kerja kepatuhan. Proses tanpa teknologi tidaklah lengkap. Hanya berniat baik saja tidak cukup untuk menghentikan serangan.
+- **Manusia:** Meliputi pelatihan keamanan, budaya kesadaran (_awareness_), dan kewaspadaan pribadi. Manusia tanpa proses tidaklah konsisten, bahkan karyawan yang bermaksud baik pun bisa melakukan kesalahan berbahaya tanpa panduan yang jelas.
+
+## Konsep Inti: CIA Triad
+Setiap profesional di bidang keamanan siber biasanya berpegang pada prinsip fondasi yang sama: **CIA Triad**. Ketika penyerang berhasil mengambil alih satu dari 3 CIA ini, maka seluruh sistem sudah bisa diasumsikan bocor.
+
+### _Confidentiality:_ Sesuatu yang rahasia harus tetap rahasia
+Memastikan informasi hanya bisa diakses oleh mereka yang memiliki izin untuk mengaksesnya. Gunakan _need-to-know mindset_. Jika kamu tidak butuh, maka kamu tidak bisa lihat.
+
+<Callout title="Contoh">
+**PIN** atau **Password** Mobile Banking yang kamu punya, seharusnya bersifat rahasia dan hanya kamu yang tahu. Orang lain (termasuk pegawai bank itu sendiri) tidak boleh tahu PIN kamu.
+
+**Data Medis** kamu harusnya hanya bisa diakses olehmu dan doktermu. Bukan oleh _hacker_ dan orang-orang tidak berhak di perusahan asuransi.
+</Callout>
+
+**Cara melindunginya:** Enkripsi (AES256), _Access Control List_ (ACL), _Multi-Factor Authentication_ (MFA).
+
+### _Integrity_: Lindungi kebenaran
+Integritas menjamin keakuratan dan kelengkapan informasi. Data harus sampai tujuan persis seperti saat dikirim (tidak diubah oleh pihak mana pun selama proses pengiriman).
+
+<Callout title="Contoh">
+Jika Udin melakukan bank transfer ke Hugo sebanyak Rp 1.000.000,00, maka harus dipastikan Hugo menerima sebanyak Rp 1.000.000,00 tidak lebih, tidak kurang.
+</Callout>
+
+**Cara melindunginya:** _Hashing_(SHA256 _checksums_), _Digital Signatures_, _Version Control_.
+
+### _Availability_: Pastikan selalu tersedia
+Ketersediaan memastikan orang yang berhak untuk melakukan akses ke sebuah informasi atau sistem tepat ketika dibutuhkan. Data yang tersedia tapi tidak bisa diakses oleh pihak berwenang itu sia-sia.
+
+<Callout title="Contoh">
+Bayangkan Udin sudah mempersiapkan diri untuk ujian CPNS. Tapi karena banyaknya orang yang ingin mendaftar, maka Udin kesulitan masuk ke sistem ujian CPNS.
+</Callout>
+
+**Cara melindunginya:** _Server Redundancy_, _Data Backups_, _DDoS Protection_.
+
+## Bagaimana cara kerja Keamanan Siber?
+Tim keamanan siber dibagi menjadi tiga tujuan utama:
+
+### Prevention
+Tujuannya membuat sesulit mungkin jika ada penyerang yang berhasil masuk, bahkan sebelum penyerang itu mencoba. Contohnya penggunaan _Firewall_ dapat melakukan pemblokiran akses jaringan, _Security Patching_ dapat menutup kerentanan terdokumentasi, dan MFA dapat mencegah ketika kata sandi bocor.
+
+### Detection
+Tujuannya meminimalisir waktu tinggal (_dwell time_), misalnya untuk meminimalisir seberapa lama penyerang tidak ketahuan sudah berada di dalam jaringan. Keamanan siber biasa menggunakan **_Instrusion Detection System_ (IDS)** untuk memonitor semua trafik anomali yang mungkin berbahaya, serta menggunakan **_Security Information and Event Management_ (SIEM)** untuk melakukan korelasi antar logs seluruh infrastruktur organisasi, menandai anomali seperti ada percobaan login di negara asing.
+
+### Recovery
+Tujuannya mengembalikan operasional kembali normal dengan _minimal data loss_. _Disaster Recovery Plans (DRP)_ memberikan definisi langkah-langkah restorasi, _offline backup_ dan analisis pasca insiden untuk mengidentifikasi _root cause_ dan supaya tidak terulang lagi.
+
+## Ancaman Keamanan Siber Umum
+Biasanya penyerang itu meng-eksploitasi psikologi manusia dan kerentanan perangkat lunak.
+
+### Malware & Ransomware
+Perangkat lunak berbahaya dirancang untuk menghancurkan atau mengambil akses tidak saha ke sistem. Tahun 2017 _ransomware_ WannaCry meng-enrkipsi 200.000 komputer di 150 negara, menuntut Bitcoin untuk membuka data yang dienkripsi. Dari sini dapat dibayangkan bagaimana sebuah _ransomware_ bisa memicu ekonomi global.
+
+### Phishing & Social Engineering
+Email menipu yang dirancang untuk membujuk pengguna agar membocorkan informasi rahasia, seperti kata sandi, dengan mengklik tautan berbahaya. Phishing merupakan titik awal dari lebih dari 90% serangan siber yang berhasil (CISA). Membuktikan bahwa psikologi dan pikiran Manusia merupakan kerentanan yang lebih mudah dimanfaatkan daripada celah perangkat lunak apapun.
+
+### Man-in-the-Middle (MitM)
+Penyerang diam-diam memposisikan diri mereka di antara dua entitas yang saling berkomunikasi, menguping atau memodifikasi pesan tanpa salah satunya mengetahuinya. Contoh klasik, penyerang di Wi-Fi public yang _intercept_ kredensial pengguna Wi-Fi tersebut ketika sedang berselancar di internet.
+
+### Distributed Denial of Service (DDoS)
+Membanjiri jaringan atau server dengan sebanyak-banyaknya bot yang bisa membuat jaringan atau server tersebut mati dan menjadi tidak tersedia bagi pengguna yang ingin mengaksesnya. DDoS secara langsung menyerang bagian **_Availability_** pada pilar CIA Triad.
+
+
+## Advanced Engineering Concepts
+Jika kamu berencana menjadi Security Engineer, maka ada dua konsep yang esensial: Matematika Risiko dan _Zero Trust Architecture_.
+
+### Model Risiko Kuantitatif
+Security Engineer tidak menebak security budget, karena itu semua bisa dihitung secara matematika menggunakan rumus **_Annualized Loss Expectancy (ALE)_**.
+
+```
+ALE  =  SLE  ×  ARO
+```
+
+Keterangan:
+- **ALE (_Annual Loss Expectancy_)** = Perkiraan kerugian tahunan.
+- **SLE (_Single Loss Expectancy_)** = Perkiraan kerugian dalam satu kejadian.
+- **ARO (_Annual Rate of Occurrence_)** = Frekuensi kejadian ancaman dalam satu tahun.
+
+<Callout title="Contoh Kasus">
+Sebuah perusahaan mengalami risiko serangan ransomware yang dapat menyebabkan gangguan operasional dan kehilangan data.
+
+Diketahui:
+- SLE: Rp50.000.000 (kerugian setiap terjadi serangan).
+- ARO: 2 (diperkirakan terjadi 2 kali dalam setahun).
+
+**Perhitungan ALE:**
+
+ALE = SLE x ARO
+
+ALE = Rp50.000.000 x 2
+
+ALE = Rp100.000.000/tahun
+
+Perusahaan diperkirakan mengalami kerugian sebesar Rp100 juta per tahun akibat risiko serangan ransomware.
+
+</Callout>
+
+### Zero Trust Architecture (ZTA)
+Jaringan biasa percaya semua pengguna yang sudah berada di dalam jaringan. Konsep _Zero Trust_ menghapus tradisi ini, dan menggantinya menjadi satu aturan:
+
+**_"Never Trust, Always Verify."_**
+
+Setiap kali pengguna mengakses berkas, aplikasi, atau sumber lainnya, sistem akan mengotentikasi ulang identitas pengguna dan memvalidasi lagi izin-nya, meskipun pengguna tersebut secara fisik berada di dalam kantor perusahaan. Prinsip ini termasuk _Micro-Segmentation_ (Mengisolasi zona jaringan untuk mencegah _Lateral Movement_ setelah terjadi _breach_), Keberlanjutan Validasi, _Least Privilege Access_, dan _Assume Breach_. Sistem harus selalu bertingkah dan beroperasi seolah-olah penyerang sudah berada di dalam.
+
+## Bagaimana Cara Melindungi Diri Sendiri?
+
+Keamanan siber bukan hanya tanggung jawab perusahaan, pemerintah, atau seorang Security Engineer. Sebagai pengguna internet, kita juga memiliki tanggung jawab untuk melindungi aset digital milik kita sendiri.
+
+Coba pikirkan: berapa banyak akun yang kamu punya? Mobile Banking, E-Wallet, Email, Media Sosial, hingga berbagai aplikasi yang terhubung satu sama lain. Semuanya menyimpan informasi yang mungkin sangat berharga jika jatuh ke tangan orang yang salah.
+
+Nah, kamu tidak perlu menjadi seorang ahli keamanan siber untuk mulai melindungi diri sendiri. Ada beberapa hal sederhana yang bisa kamu lakukan untuk mengevaluasi dan meningkatkan keamanan digital pribadimu.
+
+### 1. Periksa Aplikasi dan Layanan yang Terhubung
+
+Pernahkah kamu menggunakan fitur *Login with Google* atau memberikan izin kepada aplikasi pihak ketiga untuk mengakses akun tertentu?
+
+Hal ini sebenarnya cukup umum. Namun, terkadang kita lupa aplikasi apa saja yang pernah diberikan akses, bahkan setelah tidak lagi menggunakannya.
+
+Coba lakukan pemeriksaan berikut:
+
+- **Google Account:** Periksa bagian *Third-party apps & services* untuk mengetahui aplikasi yang memiliki akses ke akun Google kamu.
+- **Mobile Banking:** Periksa daftar perangkat yang terdaftar, layanan yang terhubung, atau akses pihak ketiga jika bank menyediakan fitur tersebut.
+- **E-Wallet:** Periksa riwayat penautan akun, perangkat yang terhubung, dan aplikasi yang memiliki izin akses.
+- **Media Sosial:** Periksa aplikasi pihak ketiga yang memiliki akses ke akun Instagram, Facebook, atau platform lainnya.
+
+Jika menemukan aplikasi yang sudah tidak digunakan atau tidak kamu kenali, pertimbangkan untuk mencabut aksesnya.
+
+Perlu diingat, tidak semua integrasi pihak ketiga berbahaya. Namun, kamu harus memahami data apa yang diberikan dan apakah akses tersebut masih diperlukan.
+
+### 2. Amankan PIN, Password, dan OTP
+
+PIN dan password merupakan salah satu lapisan perlindungan paling mendasar dalam kehidupan digital kita.
+
+Sayangnya, masih banyak orang menggunakan password yang sama untuk berbagai layanan, menggunakan tanggal lahir sebagai PIN, atau bahkan membagikan kode OTP kepada orang lain.
+
+Ada beberapa prinsip yang sebaiknya diterapkan:
+
+- **Gunakan Password Unik:** Jangan menggunakan password yang sama untuk Mobile Banking, Email, dan Media Sosial. Jika satu layanan mengalami kebocoran, akun lainnya tidak otomatis ikut terancam.
+- **Gunakan Password Manager:** Aplikasi seperti Bitwarden dapat membantu menyimpan dan menghasilkan password yang kuat tanpa harus menghafal semuanya.
+- **Aktifkan MFA (Multi-Factor Authentication):** Tambahkan lapisan autentikasi tambahan, terutama pada akun Email dan layanan finansial.
+- **Jangan Bagikan OTP:** Bank, penyedia layanan, maupun petugas resmi tidak membutuhkan kode OTP, PIN, atau password untuk meminta bantuan kepadamu.
+- **Hindari PIN yang Mudah Ditebak:** Jangan menggunakan tanggal lahir, nomor telepon, atau kombinasi angka yang mudah dikaitkan dengan identitasmu.
+
+Ingat, password yang kuat tidak akan banyak membantu jika kamu sendiri memberikannya kepada orang yang tidak berhak.
+
+### 3. Periksa Keamanan Perangkat
+
+Smartphone saat ini bukan sekadar alat komunikasi. Di dalamnya terdapat akses ke rekening bank, dokumen pribadi, email, identitas digital, dan berbagai informasi sensitif lainnya.
+
+Artinya, kehilangan kendali atas smartphone juga berpotensi membuat banyak akun digital ikut terancam.
+
+Coba periksa beberapa hal berikut:
+
+- **Screen Lock:** Gunakan PIN atau password perangkat yang tidak mudah ditebak. Hindari kombinasi sederhana seperti 123456.
+- **System Update:** Pastikan Android, iOS, dan aplikasi yang kamu gunakan selalu mendapatkan pembaruan keamanan.
+- **Application Sources:** Hindari menginstal APK dari sumber yang tidak jelas. Utamakan Google Play Store atau App Store.
+- **Application Permissions:** Periksa izin aplikasi, terutama akses terhadap kamera, mikrofon, lokasi, kontak, SMS, dan Accessibility Services.
+- **Unknown Applications:** Hapus aplikasi yang tidak kamu kenali atau tidak lagi digunakan.
+
+Satu hal yang perlu diperhatikan: jangan sembarangan memberikan izin Accessibility kepada aplikasi yang tidak benar-benar membutuhkannya. Izin ini dapat memberikan kemampuan interaksi yang sangat luas terhadap perangkat.
+
+### 4. Waspadai Phishing dan Social Engineering
+
+Tidak semua serangan siber membutuhkan kemampuan teknis yang tinggi. Terkadang, penyerang hanya perlu membuatmu percaya bahwa mereka adalah pihak yang sah.
+
+Contohnya, kamu menerima pesan WhatsApp yang mengatasnamakan bank dan menyatakan bahwa rekeningmu sedang bermasalah. Pesan tersebut menyertakan tautan untuk melakukan verifikasi akun.
+
+Jangan terburu-buru mengklik tautan tersebut.
+
+Biasakan menerapkan beberapa prinsip berikut:
+
+- Periksa alamat website sebelum memasukkan informasi pribadi.
+- Jangan mengunduh file atau aplikasi dari tautan yang dikirimkan oleh orang tidak dikenal.
+- Jangan memberikan OTP, PIN, password, atau informasi rekening kepada siapa pun.
+- Jika menerima telepon yang mengatasnamakan bank, akhiri percakapan dan hubungi nomor resmi yang tertera di website atau aplikasi bank.
+- Waspadai pesan yang menciptakan rasa panik atau mendesakmu untuk segera mengambil tindakan.
+
+**Prinsip sederhana: jangan percaya hanya karena seseorang mengaku sebagai pihak resmi. Verifikasi terlebih dahulu melalui kanal komunikasi yang benar-benar kamu ketahui.**
+
+### 5. Siapkan Pemulihan Akun dan Perangkat
+
+Keamanan bukan hanya tentang mencegah seseorang mengambil alih akunmu, tetapi juga memastikan kamu bisa mendapatkan kembali akses ketika sesuatu yang buruk terjadi.
+
+Beberapa langkah yang bisa kamu persiapkan:
+
+- Pastikan Email dan nomor telepon pemulihan masih aktif dan berada dalam kendalimu.
+- Aktifkan fitur *Find My Device* (Android) atau *Find My* (Apple) untuk membantu menemukan atau mengamankan perangkat yang hilang.
+- Simpan *Backup Codes* MFA di tempat yang aman dan tidak hanya di perangkat yang sama.
+- Lakukan backup data penting secara berkala.
+- Aktifkan notifikasi transaksi pada rekening bank dan E-Wallet agar kamu dapat segera mengetahui aktivitas yang tidak dikenal.
+
+Jika smartphone hilang, segera hubungi bank dan penyedia layanan finansial untuk mengamankan akses akunmu. Jangan menunggu sampai muncul transaksi yang mencurigakan.
+
+### Personal Security Checklist
+
+Sekarang, coba lakukan pemeriksaan sederhana terhadap keamanan digitalmu sendiri.
+
+```
+[ ] Saya menggunakan password berbeda untuk setiap akun penting.
+[ ] Saya sudah mengaktifkan MFA pada Email utama dan akun penting lainnya.
+[ ] Saya tidak pernah membagikan PIN, password, maupun OTP kepada orang lain.
+[ ] Saya sudah memeriksa aplikasi pihak ketiga yang terhubung dengan akun saya.
+[ ] Saya mengetahui perangkat apa saja yang memiliki akses ke Mobile Banking dan akun penting lainnya.
+[ ] Smartphone saya menggunakan Screen Lock yang aman.
+[ ] Sistem operasi dan aplikasi saya mendapatkan pembaruan keamanan.
+[ ] Saya sudah memeriksa izin akses aplikasi yang terinstal.
+[ ] Saya memiliki akses pemulihan akun yang masih aktif.
+[ ] Saya sudah mengaktifkan notifikasi transaksi finansial.
+```
+
+Jika masih ada beberapa poin yang belum bisa kamu centang, tidak perlu panik. Jadikan itu sebagai daftar prioritas untuk meningkatkan keamanan digitalmu secara bertahap.
+
+Pada akhirnya, keamanan siber bukan tentang membuat dirimu kebal terhadap semua serangan. Melainkan tentang mengurangi risiko, memahami apa yang sedang kamu lindungi, dan mengetahui apa yang harus dilakukan ketika sesuatu berjalan tidak semestinya.
